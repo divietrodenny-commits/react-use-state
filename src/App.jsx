@@ -46,8 +46,12 @@ function App() {
         <div className="row mb-4">
           {languages.map((language) => (
             <div key={language.id} className="col-md-2 mb-2">
-              <button className="btn btn-outline-primary w-100"
-                onClick={() => setSelectedLanguage(language)}>
+              <button
+                className={`btn w-100 ${selectedLanguage?.id === language.id
+                  ? 'btn-warning' : 'btn-primary'
+                  }`}
+                onClick={() => setSelectedLanguage(language)}
+              >
                 {language.title}
               </button>
             </div>
