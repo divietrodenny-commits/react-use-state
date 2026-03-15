@@ -1,7 +1,16 @@
 import { useState } from 'react'
-import './App.css'
+import AppLanguages from './components/AppLanguages';
 
-const languages = [
+function App() {
+  return <AppLanguages />;
+}
+
+export default App
+
+
+
+
+/* const languages = [
   {
     id: 1,
     title: "HTML",
@@ -77,6 +86,6 @@ function App() {
       </div>
     </>
   )
-}
+} */
 
-export default App
+
