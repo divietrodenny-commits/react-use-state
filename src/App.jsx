@@ -37,7 +37,7 @@ const languages = [
 
 
 function App() {
-  const [selectedLanguage, setSelectedLanguage] = useState(languages[0]);
+  const [selectedLanguage, setSelectedLanguage] = useState(null);
 
   return (
     <>
@@ -58,8 +58,14 @@ function App() {
           <div className="col">
             <div className="card">
               <div className="card-body">
-                <h5 className="card-title">{selectedLanguage.title}</h5>
-                <p className="card-text">{selectedLanguage.description}</p>
+                {selectedLanguage ? (
+                  <>
+                    <h5 className="card-title">{selectedLanguage.title}</h5>
+                    <p className="card-text">{selectedLanguage.description}</p>
+                  </>
+                ) : (
+                  <p className="text-center">Nessun linguaggio selezionato</p>
+                )}
               </div>
             </div>
           </div>
