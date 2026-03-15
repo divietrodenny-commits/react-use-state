@@ -35,9 +35,10 @@ const languages = [
 ];
 
 
-const firstLanguage = languages[0];
 
 function App() {
+  const [selectedLanguage, setSelectedLanguage] = useState(languages[0]);
+
   return (
     <>
       <div className="container mt-5">
@@ -45,19 +46,20 @@ function App() {
         <div className="row mb-4">
           {languages.map((language) => (
             <div key={language.id} className="col-md-2 mb-2">
-              <button className="btn btn-outline-primary w-100">
+              <button className="btn btn-outline-primary w-100"
+                onClick={() => setSelectedLanguage(language)}>
                 {language.title}
               </button>
             </div>
           ))}
         </div>
-      
+
         <div className="row">
           <div className="col">
             <div className="card">
               <div className="card-body">
-                <h5 className="card-title">{firstLanguage.title}</h5>
-                <p className="card-text">{firstLanguage.description}</p>
+                <h5 className="card-title">{selectedLanguage.title}</h5>
+                <p className="card-text">{selectedLanguage.description}</p>
               </div>
             </div>
           </div>
