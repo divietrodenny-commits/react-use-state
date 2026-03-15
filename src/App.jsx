@@ -34,9 +34,10 @@ const languages = [
   }
 ];
 
-function App() {
-  const [count, setCount] = useState(0) 
 
+const firstLanguage = languages[0];
+
+function App() {
   return (
     <>
       <div className="container mt-5">
@@ -49,6 +50,17 @@ function App() {
               </button>
             </div>
           ))}
+        </div>
+      
+        <div className="row">
+          <div className="col">
+            <div className="card">
+              <div className="card-body">
+                <h5 className="card-title">{firstLanguage.title}</h5>
+                <p className="card-text">{firstLanguage.description}</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </>
